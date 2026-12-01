@@ -39,6 +39,6 @@ jobs:
       # Trusted publishing and `npm stage` need a recent npm.
       - run: npm install -g npm@latest
       # Stages the version; it goes live only after a maintainer approves it
-      # with 2FA (`npm stage approve <id>` or on npmjs.com). The trusted
+      # with 2FA (`npm stage approve <id>`). The trusted
       # publisher on npm allows staging only, not direct `npm publish`.
       - run: npm stage publish --access public
