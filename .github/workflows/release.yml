@@ -1,6 +1,8 @@
 name: Release
 
-# Push a tag matching package.json's version (e.g. v0.1.0) to publish.
+# Push a tag matching package.json's version (e.g. v0.1.1) to stage a release,
+# then approve it: `npm stage list @marville001/react-data-table`, then
+# `npm stage approve <id>`.
 on:
   push:
     tags: ["v*"]
@@ -31,7 +33,12 @@ jobs:
             echo "Tag $GITHUB_REF_NAME does not match package.json version $version" >&2
             exit 1
           fi
-      # Trusted publishing needs npm >= 11.5.1; prepublishOnly runs the
-      # type-check, tests and build.
+      - run: pnpm check-types
+      - run: pnpm test
+      - run: pnpm build
+      # Trusted publishing and `npm stage` need a recent npm.
       - run: npm install -g npm@latest
-      - run: npm publish --access public
+      # Stages the version; it goes live only after a maintainer approves it
+      # with 2FA (`npm stage approve <id>` or on npmjs.com). The trusted
+      # publisher on npm allows staging only, not direct `npm publish`.
+      - run: npm stage publish --access public

@@ -1,6 +1,6 @@
 {
   "name": "@marville001/react-data-table",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Paged and infinite search hooks for TanStack Query, and a declarative <Column>-based DataTableAdapter with an antd renderer.",
   "license": "MIT",
   "repository": {

@@ -78,6 +78,14 @@ const OrderColumn = createColumn<Order>(); // typed dataKey and renderer
 
 The root entry exports the headless pieces the antd renderer is built from: `readColumns(children)`, `columnHeader`, `renderCell`, `getPath`, `compareValues`, `defaultRowId`, `useAdapterState` and the `DataTableAdapterProps` type. Accept `DataTableAdapterProps<TRow>` so the same `<Column>` JSX works with any renderer.
 
+## Releasing
+
+Releases are staged from GitHub Actions and need a maintainer's 2FA to go live.
+
+1. Bump `version` in `package.json`, commit, and push to `main`.
+2. Tag it: `git tag v<version> && git push origin v<version>`. The Release workflow checks, tests, builds and runs `npm stage publish`.
+3. Approve it: `npm stage list @marville001/react-data-table`, then `npm stage approve <id>` (asks for your 2FA code), or approve it on npmjs.com.
+
 ## License
 
 MIT
