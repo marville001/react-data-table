@@ -1,0 +1,82 @@
+{
+  "name": "@marville001/react-data-table",
+  "version": "0.1.0",
+  "description": "Paged and infinite search hooks for TanStack Query, and a declarative <Column>-based DataTableAdapter with an antd renderer.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marville001/react-data-table.git"
+  },
+  "homepage": "https://github.com/marville001/react-data-table#readme",
+  "bugs": {
+    "url": "https://github.com/marville001/react-data-table/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "keywords": [
+    "react",
+    "tanstack-query",
+    "react-query",
+    "data-table",
+    "pagination",
+    "infinite-scroll",
+    "antd"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./antd": {
+      "types": "./dist/antd.d.ts",
+      "import": "./dist/antd.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm check-types && pnpm test && pnpm build"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": ">=5",
+    "antd": ">=5",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "antd": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "devDependencies": {
+    "@tanstack/react-query": "^5.108.4",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "antd": "^6.7.2",
+    "jsdom": "^31.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsup": "^9.0.0",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@11.9.0"
+}
